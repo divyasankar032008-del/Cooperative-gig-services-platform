@@ -29,13 +29,14 @@ def get_db():
     db_name = os.getenv("DB_NAME", "sih26089_coop")
 
     connection = pymysql.connect(
-        host=os.getenv("DB_HOST", "localhost"),
-        user=os.getenv("DB_USER", "root"),
-        password=os.getenv("DB_PASSWORD", ""),
-        database=db_name,
-        cursorclass=DictCursor,
-        autocommit=True
-    )
+    host=os.getenv("DB_HOST", "localhost"),
+    port=int(os.getenv("DB_PORT", "4000")),
+    user=os.getenv("DB_USER", "root"),
+    password=os.getenv("DB_PASSWORD", ""),
+    database=db_name,
+    cursorclass=DictCursor,
+    autocommit=True
+)
 
     return connection
 
