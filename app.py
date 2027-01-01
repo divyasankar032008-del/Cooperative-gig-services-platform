@@ -32,8 +32,9 @@ def get_db():
     host=os.getenv("DB_HOST", "localhost"),
     port=int(os.getenv("DB_PORT", "4000")),
     user=os.getenv("DB_USER", "root"),
-    password=os.getenv("DB_PASSWORD", ""),
+    password=os.getenv("DB_PASSWORD", ""), 
     database=db_name,
+    ssl={"ca": "/etc/secrets/Isrgootx1.pem"},
     cursorclass=DictCursor,
     autocommit=True
 )
