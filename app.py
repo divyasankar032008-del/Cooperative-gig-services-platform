@@ -33,7 +33,7 @@ def get_db():
     db_user = os.getenv("DB_USER", "root").strip()
     db_password = os.getenv("DB_PASSWORD", "")
     db_port = int(os.getenv("DB_PORT", "4000"))
-    ca_path = "/etc/secrets/Isrgootx1.pem"
+    ca_path = "/etc/secrets/isrgootx1.pem"
 
     if not db_host:
         raise RuntimeError(
