@@ -25,19 +25,29 @@ app.secret_key = os.getenv(
 
 
 # DATABASE CONNECTION
+
 def get_db():
     db_name = os.getenv("DB_NAME", "sih26089_coop")
+    ca_path = "/etc/secrets/Isrgootx1.pem"
+
+    if not os.path.isfile(ca_path):
+        raise FileNotFoundError(
+            "TiDB SSL certificate not found: " + ca_path
+        )
 
     connection = pymysql.connect(
-    host=os.getenv("DB_HOST", "localhost"),
-    port=int(os.getenv("DB_PORT", "4000")),
-    user=os.getenv("DB_USER", "root"),
-    password=os.getenv("DB_PASSWORD", ""), 
-    database=db_name,
-    ssl={"ca": "/etc/secrets/Isrgootx1.pem"},
-    cursorclass=DictCursor,
-    autocommit=True
-)
+        host=os.getenv("DB_HOST"),
+        port=int(os.getenv("DB_PORT", "4000")),
+        user=os.getenv("DB_USER", "root"),
+        password=os.getenv("DB_PASSWORD", ""),
+        database=db_name,
+        ssl_ca=ca_path,
+        ssl_verify_cert=True,
+        ssl_verify_identity=True,
+        cursorclass=DictCursor,
+        autocommit=True,
+        connect_timeout=15
+    )
 
     return connection
 
